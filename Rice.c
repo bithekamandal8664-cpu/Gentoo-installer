@@ -4,10 +4,10 @@
 #include <unistd.h>
 
 void man_pkgs() {
-system("emerge gui-apps/waybar gui-apps/waypaper hyprpaper gui-apps/fuzzel kitty");
+    system("emerge gui-apps/waybar gui-apps/waypaper hyprpaper gui-apps/fuzzel kitty");
 }
 void noctalia() {
-system("emerge gui-apps/noctalia");
+    system("emerge gui-apps/noctalia");
 }
 void hypr_rice() {
 
