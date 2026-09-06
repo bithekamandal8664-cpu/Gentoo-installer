@@ -14,7 +14,7 @@ The installer is split into several C programs:
 - `Setup.c` — configures the system, kernel, GRUB, firmware, users, and packages
 - `eselect.c` — handles `eselect` configuration
 - `DE_WM.c` — lets you choose a desktop environment or window manager
-
+- `Rice.c` let's you ricing properly (for **hyprland** and **niri** only)
 ## Desktop environments
 
 Currently supported:
