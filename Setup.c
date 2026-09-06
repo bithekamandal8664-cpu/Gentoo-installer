@@ -50,6 +50,7 @@ int main() {
     char pkgs[10000];
     char PKGS[10000];
     char eselect[200];
+    char rice[100];
     
   system("emerge-webrsync");
   setup_make_conf();
@@ -137,6 +138,14 @@ int main() {
   scanf("%99s", GUI);
   if (strcmp(GUI, "yes") == 0) {
       system("./DE_WM");
+  }
+  else {
+  }
+  printf("do you want ricing? (yes/no): ");
+  fgets(rice, sizeof(rice), stdin);
+  rice[strcspn(rice, "\n")] = '\0';
+  if (strstr(rice, "yes") != NULL) {
+      system("./Rice");
   }
   else {
   }
