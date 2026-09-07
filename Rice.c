@@ -16,7 +16,7 @@ char shell_man_hypr[100];
     printf("manual or shell?");              
     printf("\n1. manual.\n");              
     printf("2. shell.\n");              
-    printf("type here (default:2):- ");              
+    printf("type here (type in letters, default:2):- ");              
     fgets(shell_man_hypr, sizeof(shell_man_hypr), stdin);              
     shell_man_hypr[strlen(shell_man_hypr) -1] = '\0';              
           
@@ -46,7 +46,7 @@ char shell_man_niri[100];
     printf("shell or manual\n");              
     printf("1. shell\n");              
     printf("2. manual\n");              
-    printf("Type here  (default=1):- ");              
+    printf("Type here  (type in letters, default=1):- ");              
     fgets(shell_man_niri, sizeof(shell_man_niri), stdin);              
     shell_man_niri[strcspn(shell_man_niri, "\n") ] = '\0';              
           
@@ -69,9 +69,9 @@ char shell_man_niri[100];
 
 }
 int main() {
-char confirmation[100];
+    char confirmation[100];
 
-printf("which window manager you want to rice?\n");              
+    printf("which window manager you want to rice?\n");              
     printf("1. hyprland\n");              
     printf("2. niri\n");              
     printf("type here (in numbers, default: 1): ");              
