@@ -13,12 +13,15 @@ int main() {
 
          if(uname(&sys) !=0) {
                   perror("uname");
+                  return 1;
          }
          
-         if (strsmp(sys.machine, "aarch64") == 0) {
-                  system("wget -q0 /tmp/stage3.txt https://distfiles.gentoo.org/releases/arm64/autobuilds/current-stage3-arm64-openrc/latest-stage3-arm64-openrc.txt");
+         if (strcmp(sys.machine, "aarch64") == 0) {
+                  system("wget -qO /tmp/stage3.txt https://distfiles.gentoo.org/releases/arm64/autobuilds/current-stage3-arm64-openrc/latest-stage3-arm64-openrc.txt");
+                  system("sudo wget -P /mnt/gentoo \"https://distfiles.gentoo.org/releases/arm64/autobuilds/current-stage3-arm64-desktop-openrc/$(awk '/^stage3-armr164-desktop-openrc-.*\\.tar\\.xz / {print $1; exit}' /tmp/stage3.txt)\"");
+                  system("sudo tar xpvf /mnt/gentoo/stage3-*.tar.xz -C /mnt/gentoo --xattrs-include='*.*' --numeric-owner");
          }
-         if (strcmp(sys.machine, "amd64") == 0) {
+         if (strcmp(sys.machine, "x86_64") == 0) {
                   printf("which partition you wanna choose? (Ext4, btrfs, xfs, other):- ");          
                   fgets(partition, sizeof(partition), stdin);    
                   partition[strcspn(partition, "\n")] = '\0';         
