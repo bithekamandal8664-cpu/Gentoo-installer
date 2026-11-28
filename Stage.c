@@ -20,7 +20,7 @@ int main() {
                   system("mkdir -p \"$HOME/Gentoo/rootfs\"");
                   system("wget -qO \"$HOME/Gentoo/stage3.txt\" https://distfiles.gentoo.org/releases/arm64/autobuilds/current-stage3-arm64-openrc/latest-stage3-arm64-openrc.txt");
                   system("archive=$(awk '$1 ~ /^stage3-arm64-openrc-.*\\.tar\\.xz$/ {print $1; exit}' \"$HOME/Gentoo/stage3.txt\"); [ -n \"$archive\" ] && wget -O \"$HOME/Gentoo/stage3.tar.xz\" \"https://distfiles.gentoo.org/releases/arm64/autobuilds/current-stage3-arm64-openrc/$archive\"");
-                  system("tar xpvf ~/Gentoo/rootfs/stage3-*.tar.xz -C /mnt/gentoo --xattrs-include='*.*' --numeric-owner");
+                  system("tar xpvf \"$HOME/Gentoo/stage3.tar.xz\" -C \"$HOME/Gentoo/rootfs\" --xattrs-include='*.*' --numeric-owner");
                   system("proot -0 -r ~/Gentoo/rootfs -b /dev -b /proc -w /root /bin/bash --login");
          }
          if (strcmp(sys.machine, "x86_64") == 0) {
