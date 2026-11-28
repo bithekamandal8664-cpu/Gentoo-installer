@@ -17,7 +17,7 @@ int main() {
          }
          
          if (strcmp(sys.machine, "aarch64") == 0) {
-                  system("wget -qO /tmp/stage3.txt https://distfiles.gentoo.org/releases/arm64/autobuilds/current-stage3-arm64-openrc/latest-stage3-arm64-openrc.txt");
+                  system("wget -qO \"$HOME/Gentoo/stage3.txt\" https://distfiles.gentoo.org/releases/arm64/autobuilds/current-stage3-arm64-openrc/latest-stage3-arm64-openrc.txt");
                   system("wget -p ~/Gentoo/rootfs https://distfiles.gentoo.org/releases/arm64/autobuilds/current-stage3-arm64-openrc/$(awk '/^stage3-arm64-desktop-openrc-.*\\.tar\\.xz / {print $1; exit}' /tmp/stage3.txt)\"");
                   system("tar xpvf ~/Gentoo/rootfs/stage3-*.tar.xz -C /mnt/gentoo --xattrs-include='*.*' --numeric-owner");
                   system("proot -0 -r ~/Gentoo/rootfs -b /dev -b /proc -w /root /bin/bash --login");
